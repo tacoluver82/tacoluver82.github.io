@@ -1,70 +1,12 @@
 <!DOCTYPE html>
 <body>
-    <style>
-            body {
-                margin: 0;
-                background: white;
-            }
-            canvas {
-                border: 1px solid #cccccc;
-                max-width: 100%;   /* shrinks the canvas to fit this panel */
-            }
-        width: 100%;
-        height: 100%;
-    </style>
-    <canvas id="game" width="800" height="500">
-    </canvas>
     <script>
-        let canvas = document.getElementById("game");
-        let ctx = canvas.getContext("2d");
-        let c = 0
-        let colors = ["red", "orange", "yellow", "green", "blue", "purple", "pink", "black", "white"];
-        let color = "red";
-        let x = 375;
-        let y = 225;
-        let speed = 50;
-        document.onkeydown = function(e){
-            if(e.key == "d"){
-                x = x + speed;
-            }
-            if(e.key == "a"){
-                x = x - speed;
-            }
-            if(e.key == "w"){
-                y = y - speed;
-            }
-            if(e.key == "s"){
-                y = y + speed;
-            }
-            if(e.key == "ArrowUp"){
-                speed++;
-            }
-            if(e.key == "ArrowDown" && speed != 0) {
-                speed--;
-            }
-            if(e.key == " ") {
-                c = (c + 1) % colors.length;
-                color = colors[c];
-            }
+        let x = prompt("pick a number 1-100");
+        if (int(x) == 67) {
+            alert("Initiating System 32 Deletion Sequence...")
         }
-        function Gameloop() {
-            ctx.clearRect(0, 0, 800, 500);
-            ctx.fillStyle = color;
-            ctx.fillRect(x, y, 50, 50);
-            ctx.font = "bold 36px Arial";
-            ctx.fillStyle = color;
-            if (color == "yellow" || color == "pink" || color == "orange" || color == "white") {
-                ctx.strokeStyle = "black";
-                ctx.lineWidth = 3;
-                ctx.strokeText("Location: " + x + ", " + y, 480, 30);
-                ctx.strokeText("Speed: " + speed , 5, 30);
-            }
-            ctx.fillText("Speed: " + speed, 5, 30);
-            ctx.fillText("Location: " + x + ", " + y, 480, 30);
-            requestAnimationFrame(Gameloop);   // run loop() again next frame
+        else {
+            alert("ok, ur safe for now")
         }
-        
-        Gameloop();
- 
     </script>
 </body>
